@@ -12,51 +12,54 @@ public class PostfixMachine {
         System.out.print("Enter postfix expression: ");
         String input = sc.nextLine();
 
-        String[] tokens = input.split(" ");
+        // Remove spaces
+        input = input.replace(" ", "");
 
         boolean end = false;
 
-        for (int i = 0; i < tokens.length; i++) {
+        for (int i = 0; i < input.length(); i++) {
 
-            String ch = tokens[i];
+            char ch = input.charAt(i);
 
-            if (ch.equals(";")) {
+            if (ch == ';') {
                 end = true;
                 break;
             }
 
-            else if (ch.equals("+") || ch.equals("-") ||
-                     ch.equals("*") || ch.equals("/")) {
+            else if (ch == '+' || ch == '-' ||
+                     ch == '*' || ch == '/') {
 
                 int num2 = stack.pop();
                 int num1 = stack.pop();
 
                 int result = 0;
 
-                if (ch.equals("+"))
+                if (ch == '+')
                     result = num1 + num2;
 
-                else if (ch.equals("-"))
+                else if (ch == '-')
                     result = num1 - num2;
 
-                else if (ch.equals("*"))
+                else if (ch == '*')
                     result = num1 * num2;
 
-                else if (ch.equals("/"))
+                else if (ch == '/')
                     result = num1 / num2;
 
                 stack.push(result);
             }
 
-            else {
-                stack.push(Integer.parseInt(ch));
+            else if (Character.isDigit(ch)) {
+                stack.push(Character.getNumericValue(ch));
             }
         }
 
-        if (end) {
+        if (end && stack.size() == 1) {
             System.out.println(stack.pop());
-        } else {
-            System.out.println("ERROR: no END OF STRING in the expression");
+        }
+
+        else {
+            System.out.println("ERROR: Invalid expression");
         }
 
     }
